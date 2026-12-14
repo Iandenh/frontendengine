@@ -10,7 +10,8 @@ crate-type = ["cdylib", "staticlib", "rlib"]
 name = "frontendengine"
 
 [dependencies]
-unleash-yggdrasil = "0.22.0"
+unleash-types = "0.17.0"
+unleash-yggdrasil = "0.23.0"
 prost = "0.14"
 serde = "1.0.228"
 serde_json = "1.0.150"
