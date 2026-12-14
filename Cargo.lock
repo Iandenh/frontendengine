@@ -975,9 +975,9 @@ checksum = "f6ccf251212114b54433ec949fd6a7841275f9ada20dddd2f29e9ceea4501493"
 
 [[package]]
 name = "unleash-types"
-version = "0.16.4"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "af6d60892fa69f3c0f2b09d6835f4a89e6ccee41d382caeb03889763ab3a9a62"
+checksum = "f1210a8a1afd1f411c8f62ab4ad55ea8f5e07d5779473bea5f54afa2bf08609c"
 dependencies = [
  "chrono",
  "derive_builder",
@@ -987,9 +987,9 @@ dependencies = [
 
 [[package]]
 name = "unleash-yggdrasil"
-version = "0.22.0"
+version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4b065f4e955f788035b2c4532662ac28b27b34a60e9e0faac9f638c4b6d48e14"
+checksum = "eec0bbe089fe971c3f98a4f311b728ec1f6e511cc5491f97794a3913073a9bd9"
 dependencies = [
  "ahash",
  "arc-swap",
