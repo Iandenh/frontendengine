@@ -32,6 +32,7 @@ use std::mem::forget;
 use std::panic::AssertUnwindSafe;
 use std::str::Utf8Error;
 use std::sync::{Arc, RwLock, RwLockReadGuard, RwLockWriteGuard};
+use unleash_types::client_features::PayloadType;
 use unleash_yggdrasil::{Context, EngineState, EvalWarning, ResolvedToggle, UpdateMessage};
 use unleashengine::{Context as ProtoContext, EvaluatedToggle, EvaluatedVariant, VariantPayload};
 
@@ -500,7 +501,13 @@ fn into_variant(variant: unleash_yggdrasil::ExtendedVariantDef) -> EvaluatedVari
         name: variant.name,
         enabled: variant.enabled,
         payload: variant.payload.map(|p| VariantPayload {
-            r#type: p.payload_type,
+            r#type: match p.payload_type {
+                PayloadType::Json => "json",
+                PayloadType::Csv => "csv",
+                PayloadType::String => "string",
+                PayloadType::Number => "number",
+            }
+            .into(),
             value: p.value,
         }),
         feature_enabled: variant.feature_enabled,
@@ -598,6 +605,19 @@ mod tests {
 
         let names: Vec<_> = list.toggles.iter().map(|t| t.name.as_str()).collect();
         assert_eq!(names, ["on"]);
+    }
+
+    #[test]
+    fn variant_payload_preserves_wire_type_and_value() {
+        for kind in ["json", "csv", "string", "number"] {
+            let mut variant = resolved(true).variant;
+            variant.payload = Some(
+                serde_json::from_value(serde_json::json!({"type": kind, "value": "42"})).unwrap(),
+            );
+            let payload = into_variant(variant).payload.unwrap();
+            assert_eq!(payload.r#type, kind);
+            assert_eq!(payload.value, "42");
+        }
     }
 
     #[test]
